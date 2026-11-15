@@ -171,10 +171,11 @@ function initScrambleWord() {
   const advance = () => {
     if (isRunning || words.length <= 1) return;
     const currentWord = textEl.textContent.trim();
-    do {
-      currentIndex = (currentIndex + 1) % words.length;
-    } while (words[currentIndex] === currentWord && words.length > 1);
-    transitionToWord(words[currentIndex]);
+    const available = words.filter((w) => w !== currentWord);
+    if (!available.length) return;
+    const nextWord = available[Math.floor(Math.random() * available.length)];
+    currentIndex = words.indexOf(nextWord);
+    transitionToWord(nextWord);
   };
 
   container.addEventListener("mouseenter", advance);

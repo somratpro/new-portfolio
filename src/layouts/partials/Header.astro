@@ -50,106 +50,97 @@ const ghostSocials =
         <title>Menu Close</title>
         <polygon
           points="11 9 22 9 22 11 11 11 11 22 9 22 9 11 -2 11 -2 9 9 9 9 -2 11 -2"
-          transform="rotate(45 10 10)"></polygon>
+          transform="rotate(45 10 10)"
+        ></polygon>
       </svg>
     </label>
     <!-- /navbar toggler -->
 
     <!-- desktop nav (lg and up only: mobile uses the full-screen panel below) -->
-    <ul
-      class="navbar-nav order-3 hidden lg:order-1 lg:flex lg:w-auto lg:items-center lg:space-x-2 xl:space-x-8"
-    >
-      {
-        main.map((menu) => (
-          <>
-            {menu.hasChildren ? (
-              <li class="nav-item nav-dropdown group relative">
-                <input
-                  type="checkbox"
-                  id={`submenu-${menu.name}`}
-                  class="peer hidden lg:hidden"
-                />
-                <label
-                  for={`submenu-${menu.name}`}
-                  class={`nav-link inline-flex items-center ${
-                    menu.children?.map(({ url }) => url).includes(pathname) ||
-                    menu.children
-                      ?.map(({ url }) => `${url}/`)
-                      .includes(pathname)
-                      ? "active"
-                      : ""
-                  }`}
-                >
-                  {menu.name}
-                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
-                    <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
-                  </svg>
-                </label>
-                <ul class="nav-dropdown-list hidden peer-checked:block lg:invisible lg:absolute lg:block lg:opacity-0 lg:group-hover:visible lg:group-hover:opacity-100">
-                  {menu.children?.map((child) => (
-                    <li class="nav-dropdown-item">
-                      <a
-                        href={child.url}
-                        aria-label={child.name}
-                        class={`nav-dropdown-link block ${
-                          (pathname === `${child.url}/` ||
-                            pathname === child.url) &&
-                          "active"
-                        }`}
-                      >
-                        {child.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ) : (
-              <li class="nav-item">
-                <a
-                  href={menu.url}
-                  class={`nav-link block [&.active]:text-accent dark:[&.active]:text-darkmode-accent ${
-                    (pathname === `${menu.url}/` || pathname === menu.url) &&
-                    "active"
-                  }`}
-                >
-                  {menu.name}
-                </a>
-              </li>
-            )}
-          </>
-        ))
-      }
+    <ul class="navbar-nav order-3 hidden lg:order-1 lg:flex lg:w-auto lg:items-center lg:space-x-2 xl:space-x-8">
+      {main.map((menu) => (
+        <>
+          {menu.hasChildren ? (
+            <li class="nav-item nav-dropdown group relative">
+              <input
+                type="checkbox"
+                id={`submenu-${menu.name}`}
+                class="peer hidden lg:hidden"
+              />
+              <label
+                for={`submenu-${menu.name}`}
+                class={`nav-link inline-flex items-center ${
+                  menu.children?.map(({ url }) => url).includes(pathname) ||
+                  menu.children?.map(({ url }) => `${url}/`).includes(pathname)
+                    ? "active"
+                    : ""
+                }`}
+              >
+                {menu.name}
+                <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                  <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
+                </svg>
+              </label>
+              <ul class="nav-dropdown-list hidden peer-checked:block lg:invisible lg:absolute lg:block lg:opacity-0 lg:group-hover:visible lg:group-hover:opacity-100">
+                {menu.children?.map((child) => (
+                  <li class="nav-dropdown-item">
+                    <a
+                      href={child.url}
+                      aria-label={child.name}
+                      class={`nav-dropdown-link block ${
+                        (pathname === `${child.url}/` ||
+                          pathname === child.url) &&
+                        "active"
+                      }`}
+                    >
+                      {child.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ) : (
+            <li class="nav-item">
+              <a
+                href={menu.url}
+                class={`nav-link block [&.active]:text-accent dark:[&.active]:text-darkmode-accent ${
+                  (pathname === `${menu.url}/` || pathname === menu.url) &&
+                  "active"
+                }`}
+              >
+                {menu.name}
+              </a>
+            </li>
+          )}
+        </>
+      ))}
     </ul>
 
     <div class="order-1 ml-auto flex items-center md:order-2 lg:ml-0">
-      {
-        settings.search && (
-          <button
-            class="border-border text-text-dark hover:text-primary dark:border-darkmode-border mr-5 inline-block border-r pr-5 text-xl dark:text-white dark:hover:text-darkmode-primary"
-            aria-label="search"
-            data-search-trigger
-          >
-            <IoSearch />
-          </button>
-        )
-      }
+      {settings.search && (
+        <button
+          class="border-border text-text-dark hover:text-primary dark:border-darkmode-border mr-5 inline-block border-r pr-5 text-xl dark:text-white dark:hover:text-darkmode-primary"
+          aria-label="search"
+          data-search-trigger
+        >
+          <IoSearch />
+        </button>
+      )}
       <ThemeSwitcher className="mr-5" />
-      {
-        navigation_button.enable && (
-          <a
-            class="btn btn-outline-primary btn-sm hidden lg:inline-block"
-            href={navigation_button.link}
-            target={
-              navigation_button.link.startsWith("http") ? "_blank" : "_self"
-            }
-            rel={
-              navigation_button.link.startsWith("http") ? "noopener" : undefined
-            }
-          >
-            {navigation_button.label}
-          </a>
-        )
-      }
+      {navigation_button.enable && (
+        <a
+          class="btn btn-outline-primary btn-sm hidden lg:inline-flex"
+          href={navigation_button.link}
+          target={
+            navigation_button.link.startsWith("http") ? "_blank" : "_self"
+          }
+          rel={
+            navigation_button.link.startsWith("http") ? "noopener" : undefined
+          }
+        >
+          {navigation_button.label}
+        </a>
+      )}
     </div>
   </nav>
 
@@ -166,52 +157,51 @@ const ghostSocials =
         aria-label="Close menu"
       >
         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-          <polygon points="11 9 22 9 22 11 11 11 11 22 9 22 9 11 -2 11 -2 9 9 9 9 -2 11 -2" transform="rotate(45 10 10)"></polygon>
+          <polygon
+            points="11 9 22 9 22 11 11 11 11 22 9 22 9 11 -2 11 -2 9 9 9 9 -2 11 -2"
+            transform="rotate(45 10 10)"
+          ></polygon>
         </svg>
       </label>
     </div>
 
     <nav class="container flex flex-1 flex-col justify-center gap-1 py-8">
-      {
-        main.map((menu, i: number) => (
-          <a
-            href={menu.url}
-            data-mobile-link
-            class="group flex items-baseline gap-4 border-b border-border py-4 opacity-0 -translate-y-3 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] [.is-open_&]:opacity-100 [.is-open_&]:translate-y-0 dark:border-darkmode-border"
-            style={`transition-delay:${(0.12 + i * 0.06).toFixed(2)}s`}
-          >
-            <span class="font-mono text-sm text-accent dark:text-darkmode-accent">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <span class="font-secondary text-3xl text-text-dark transition-colors group-hover:text-accent dark:text-darkmode-text-dark dark:group-hover:text-darkmode-accent">
-              {menu.name}
-            </span>
-          </a>
-        ))
-      }
+      {main.map((menu, i: number) => (
+        <a
+          href={menu.url}
+          data-mobile-link
+          class="group flex items-baseline gap-4 border-b border-border py-4 opacity-0 -translate-y-3 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] in-[.is-open]:opacity-100 in-[.is-open]:translate-y-0 dark:border-darkmode-border"
+          style={`transition-delay:${(0.12 + i * 0.06).toFixed(2)}s`}
+        >
+          <span class="font-mono text-sm text-accent dark:text-darkmode-accent">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <span class="font-secondary text-3xl text-text-dark transition-colors group-hover:text-accent dark:text-darkmode-text-dark dark:group-hover:text-darkmode-accent">
+            {menu.name}
+          </span>
+        </a>
+      ))}
     </nav>
 
     <div
-      class="container flex flex-col items-center gap-6 border-t border-border py-8 opacity-0 transition-all duration-500 [.is-open_&]:opacity-100 dark:border-darkmode-border"
+      class="container flex flex-col items-center gap-6 border-t border-border py-8 opacity-0 transition-all duration-500 in-[.is-open]:opacity-100 dark:border-darkmode-border"
       style={`transition-delay:${(0.12 + main.length * 0.06).toFixed(2)}s`}
     >
-      {
-        navigation_button.enable && (
-          <a
-            data-mobile-link
-            class="btn btn-primary"
-            href={navigation_button.link}
-            target={
-              navigation_button.link.startsWith("http") ? "_blank" : "_self"
-            }
-            rel={
-              navigation_button.link.startsWith("http") ? "noopener" : undefined
-            }
-          >
-            {navigation_button.label}
-          </a>
-        )
-      }
+      {navigation_button.enable && (
+        <a
+          data-mobile-link
+          class="btn btn-primary"
+          href={navigation_button.link}
+          target={
+            navigation_button.link.startsWith("http") ? "_blank" : "_self"
+          }
+          rel={
+            navigation_button.link.startsWith("http") ? "noopener" : undefined
+          }
+        >
+          {navigation_button.label}
+        </a>
+      )}
       <Social source={social.main} className={ghostSocials} />
     </div>
   </div>
