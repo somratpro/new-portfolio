@@ -137,6 +137,9 @@ export function halftone(button, { signal, still }) {
       }
     }
     ctx.fill();
+    // Show the photo only inside the lens. At fractional sizes the canvas can
+    // stop a hair short of the box, and the photo would edge it with a line.
+    img.style.clipPath = `circle(${lens > 0.5 ? lens + 1 : 0}px at ${px}px ${py}px)`;
     if (lens > 0.5) {
       ctx.globalCompositeOperation = "destination-out";
       ctx.beginPath();
