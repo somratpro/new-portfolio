@@ -304,7 +304,7 @@ opensource:
 # Contact
 contact:
   title: "Tell me what you need built."
-  content: "Send a few lines about your project, your deadline and what's getting in the way. I'll get back to you promptly. If you'd rather talk it through, book a call."
+  content: "Send a few lines about your project, your deadline and what's getting in the way. I usually reply within 1 to 2 hours by day in Dhaka, and the next morning if you write at night. If you'd rather talk it through, book a call."
   location: "Dhaka, Bangladesh (GMT+6)"
   availability: "Available for freelance and consulting"
   email: "abdulmonnafsomrat@gmail.com"
