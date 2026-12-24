@@ -77,7 +77,7 @@ work:
 # Experience
 experience:
   title: "I stay with what I build."
-  note: "Five of these are brands of one company, Themefisher. The wider the letters, the longer I've been there."
+  note: "The first five are brands of one company, Themefisher, and Zeon Studio is the one that builds client sites. GHL Megaminds gives agencies white-label GoHighLevel support. The wider the letters, the longer I've been there."
   button:
     enable: true
     label: "Download CV"
@@ -87,7 +87,6 @@ experience:
       company: "Themefisher"
       url: "https://themefisher.com"
       period: "2018 - Present"
-      description: "I lead a team of 5+ engineers and own the architecture, code review and release standards behind a theme catalogue downloaded 1.4M+ times."
       tags:
         - "Leadership"
         - "React"
@@ -96,7 +95,6 @@ experience:
       company: "Gethugothemes"
       url: "https://gethugothemes.com"
       period: "2019 - Present"
-      description: "Building Hugo modules and boilerplates that power one of the largest collections of premium Hugo themes on the web."
       tags:
         - "Hugo"
         - "SCSS"
@@ -105,7 +103,6 @@ experience:
       company: "Statichunt"
       url: "https://statichunt.com"
       period: "2022 - Present"
-      description: "Built and maintain the application, an open-source directory of static site themes, boilerplates and Jamstack resources."
       tags:
         - "Next.js"
         - "Node.js"
@@ -114,7 +111,6 @@ experience:
       company: "Zeon Studio"
       url: "https://zeon.studio"
       period: "2022 - Present"
-      description: "Zeon Studio is Themefisher's web design and marketing automation agency, building on Astro, Next.js and Hugo. I lead the dev team delivering client sites and modern stack migrations."
       tags:
         - "Leadership"
         - "Astro"
@@ -123,7 +119,6 @@ experience:
       company: "Sitepins"
       url: "https://sitepins.com"
       period: "2024 - Present"
-      description: "Sitepins is an open-source, Git-based headless CMS for static sites built with Astro, Next.js, and Hugo. I lead core architectural development, zero-config schema engines, and Git synchronization workflows."
       tags:
         - "Flagship Product"
         - "Git-Based CMS"
@@ -133,7 +128,6 @@ experience:
       company: "GHL Megaminds"
       url: "https://ghlmegaminds.com"
       period: "2026 - Present"
-      description: "GHL Megaminds is a white-label GoHighLevel partner for agencies and SaaS resellers. I'm on the engineering team behind its custom workflows, webhooks and API integrations."
       tags:
         - "GoHighLevel"
         - "Automation"

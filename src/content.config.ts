@@ -49,7 +49,6 @@ const homepageCollection = defineCollection({
           company: z.string(),
           url: z.string(),
           period: z.string(),
-          description: z.string(),
           tags: z.array(z.string()).default(() => []),
         }),
       ),

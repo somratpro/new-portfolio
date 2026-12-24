@@ -6,7 +6,6 @@ interface Job {
   company: string;
   url: string;
   period: string;
-  description: string;
   tags: string[];
 }
 
@@ -32,7 +31,7 @@ const width = (from: number) => 125 - ((from - first) / span) * 53;
     {jobs.map((job: Job & { from: number }) => (
       <li
         data-reveal
-        class="group relative grid gap-x-12 gap-y-4 border-t border-border py-7 before:absolute before:inset-x-0 before:-top-px before:h-1 before:origin-left before:scale-x-0 before:bg-accent before:transition-transform before:duration-500 before:ease-out focus-within:before:scale-x-100 hover:before:scale-x-100 motion-reduce:before:transition-none md:py-9 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start"
+        class="group relative grid gap-x-12 gap-y-3 border-t border-border py-5 before:absolute before:inset-x-0 before:-top-px before:h-1 before:origin-left before:scale-x-0 before:bg-accent before:transition-transform before:duration-500 before:ease-out focus-within:before:scale-x-100 hover:before:scale-x-100 motion-reduce:before:transition-none lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-baseline"
       >
         <h3 class="@container leading-none">
           <a
@@ -45,12 +44,10 @@ const width = (from: number) => 125 - ((from - first) / span) * 53;
             {job.company}
           </a>
         </h3>
-        <div>
-          <p class="leading-snug font-semibold text-text-dark">
-            {job.role}, since {job.from}
-          </p>
-          <p class="mt-2 max-w-[60ch]">{job.description}</p>
-        </div>
+        <p class="flex items-baseline justify-between gap-6 leading-snug">
+          <span class="font-semibold text-text-dark">{job.role}</span>
+          <span class="shrink-0">since {job.from}</span>
+        </p>
       </li>
     ))}
   </ol>

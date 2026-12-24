@@ -194,7 +194,7 @@ export function halftone(button, { signal, still }) {
         wake();
         io.disconnect();
       },
-      { threshold: 0.25 },
+      { threshold: 0.08 },
     );
     io.observe(button);
     signal.addEventListener("abort", () => {
