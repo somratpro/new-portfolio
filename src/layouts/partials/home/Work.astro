@@ -1,0 +1,91 @@
+---
+import Button from "@/components/Button.astro";
+import ImageMod from "@/components/ImageMod.astro";
+
+interface Product {
+  name: string;
+  tagline: string;
+  description: string;
+  image: string;
+  alt: string;
+  url: string;
+}
+
+const { work } = Astro.props;
+const { flagship } = work;
+---
+
+<section id="work" class="section pb-0! md:pb-0!">
+  <div class="wrap">
+    <h2 class="heading">{work.title}</h2>
+    <p class="mt-6 max-w-[48ch]">{work.content}</p>
+  </div>
+
+  <article class="@container mt-12 bg-accent px-4 py-8 text-on-accent md:mt-16 md:px-8 md:py-14">
+    <h3 class="@container text-current">
+      <span class="cap-box block text-[16.2cqw] whitespace-nowrap uppercase font-stretch-125%">
+        <span class="block">{flagship.name}</span>
+      </span>
+    </h3>
+    <div class="mt-8 grid gap-8 md:mt-12 lg:grid-cols-12">
+      <ImageMod
+        src={flagship.image}
+        alt={flagship.alt}
+        width={1642}
+        height={924}
+        widths={[640, 960, 1280, 1642]}
+        sizes="(min-width: 1024px) 57vw, 94vw"
+        format="webp"
+        class="h-auto w-full bg-on-accent/10 lg:col-span-7"
+      />
+      <div class="lg:col-span-5">
+        <p class="text-2xl leading-tight font-semibold text-balance md:text-3xl">
+          {flagship.tagline}
+        </p>
+        <p class="mt-5 max-w-[58ch]">{flagship.description}</p>
+        <p class="mt-4 max-w-[58ch]">{flagship.role}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button
+            label="Visit Sitepins"
+            href={flagship.url}
+            class="border-on-accent! bg-on-accent! text-accent!"
+          />
+          <Button
+            label="View source"
+            href={flagship.repoUrl}
+            variant="outline-primary"
+            class="border-on-accent! text-on-accent!"
+          />
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <ul class="wrap mt-12 grid gap-x-8 gap-y-14 md:mt-16 md:grid-cols-2">
+    {work.items.map((item: Product) => (
+      <li>
+        <a href={item.url} target="_blank" rel="noopener" class="group block">
+          <ImageMod
+            src={item.image}
+            alt={item.alt}
+            width={1440}
+            height={810}
+            widths={[480, 720, 960, 1440]}
+            sizes="(min-width: 768px) 47vw, 94vw"
+            format="webp"
+            class="h-auto w-full bg-light grayscale transition-[filter] duration-500 group-hover:grayscale-0 group-focus-visible:grayscale-0 [@media(hover:none)]:grayscale-0"
+          />
+          <h3 class="mt-6 text-[clamp(2.25rem,4.4vw,4rem)] leading-none">
+            <span class="-mt-[0.12em] inline-block pt-[0.12em] pb-[0.04em] transition-colors duration-200 group-hover:bg-accent group-hover:text-on-accent">
+              {item.name}
+            </span>
+          </h3>
+          <p class="mt-3 text-xl leading-snug font-semibold text-text-dark">
+            {item.tagline}
+          </p>
+          <p class="mt-2 max-w-[58ch]">{item.description}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

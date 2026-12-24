@@ -5,8 +5,8 @@
       "url": "/#about"
     },
     {
-      "name": "Experience",
-      "url": "/#experience"
+      "name": "Services",
+      "url": "/#services"
     },
     {
       "name": "Work",
@@ -17,8 +17,8 @@
       "url": "/#opensource"
     },
     {
-      "name": "Services",
-      "url": "/#services"
+      "name": "Experience",
+      "url": "/#experience"
     }
   ]
 }

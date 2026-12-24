@@ -104,7 +104,9 @@ export function halftone(button, { signal, still }) {
             ...around.filter((n) => tone[n] !== null).map((n) => light[n]),
           )
         : l;
-      return Math.max(0, (value - 0.06) / 0.94) ** 1.8;
+      // never fully off: dark hair and cloth keep a fine dot, so the figure
+      // holds its outline against the dark page
+      return 0.05 + 0.95 * Math.max(0, (value - 0.06) / 0.94) ** 1.6;
     });
   };
 

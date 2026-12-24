@@ -1,29 +1,26 @@
 ---
+import { markdownify } from "@/lib/utils/textConverter";
+
 const { services } = Astro.props;
 ---
 
 <section id="services" class="section wrap">
   <h2 class="heading">{services.title}</h2>
-  <div class="mt-12 flex flex-col gap-1.5 md:mt-16 lg:h-104 lg:flex-row">
+  <div class="mt-12 grid gap-1.5 md:mt-16 lg:grid-cols-2">
     {services.items.map(
-      (item: { title: string; description: string }, i: number) => (
-        <article
-          data-panel
-          data-open={i === 0 || undefined}
-          class="group relative flex min-w-0 flex-1 basis-0 cursor-default flex-col justify-between gap-6 overflow-hidden bg-light p-6 transition-[flex-grow,background-color,color] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] max-lg:flex-auto lg:data-open:grow-[2.6] lg:data-open:bg-primary lg:data-open:text-body"
-        >
-          <h3 class="text-3xl leading-[1.02] transition-[font-stretch,color] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] lg:max-w-[11ch] lg:text-[clamp(1.75rem,2.6vw,2.75rem)] lg:font-stretch-50% lg:group-data-open:text-body lg:group-data-open:font-stretch-100%">
-            <button
-              type="button"
-              aria-expanded={i === 0}
-              class="text-left focus-visible:outline-current max-lg:pointer-events-none"
-            >
-              {item.title}
-            </button>
+      (item: { title: string; description: string; proof: string }) => (
+        <article class="group @container flex flex-col gap-8 bg-light p-6 transition-colors duration-300 hover:bg-primary hover:text-body md:p-8 lg:gap-12">
+          {/* one line, sized so its widest cut still fits: nothing reflows */}
+          <h3 class="text-[7cqw] leading-none whitespace-nowrap transition-[font-stretch,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-body group-hover:font-stretch-100%">
+            {item.title}
           </h3>
-          <p class="max-w-[46ch] transition-opacity duration-300 lg:absolute lg:bottom-6 lg:left-6 lg:w-[min(46ch,34vw)] lg:opacity-0 lg:group-data-open:opacity-100 lg:group-data-open:delay-200">
-            {item.description}
-          </p>
+          <div class="max-w-[54ch]">
+            <p>{item.description}</p>
+            <p
+              class="mt-4 font-semibold text-text-dark transition-colors duration-300 group-hover:text-body [&_a]:group-hover:not-hover:text-body"
+              set:html={markdownify(item.proof)}
+            />
+          </div>
         </article>
       ),
     )}

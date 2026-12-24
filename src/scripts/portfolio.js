@@ -20,37 +20,50 @@ function initReveal({ signal }) {
   signal.addEventListener("abort", () => io.disconnect());
 }
 
-/* -------------------------------------------------- pinned prefix, passing names */
+/* -------------------------------------------------- one prefix, many names */
+// "Hugging" stands beside one name at a time and steps to the next as the list
+// scrolls by, or to whichever name the pointer or keyboard is on.
 function initSeries({ signal }) {
-  const items = document.querySelectorAll("[data-series-item]");
-  const io = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((entry) =>
-        entry.target.toggleAttribute("data-active", entry.isIntersecting),
-      ),
-    // a thin line just under the pinned prefix, so one item is active at a time
-    { rootMargin: "-42% 0px -57% 0px" },
-  );
-  items.forEach((el) => io.observe(el));
-  signal.addEventListener("abort", () => io.disconnect());
-}
+  const prefix = document.querySelector("[data-series-prefix]");
+  const items = [...document.querySelectorAll("[data-series-item]")];
+  if (!prefix || !items.length) return;
+  const passed = new Set();
+  let picked = null;
 
-/* -------------------------------------------------- service panels */
-function initPanels({ signal }) {
-  const panels = [...document.querySelectorAll("[data-panel]")];
-  const open = (panel) =>
-    panels.forEach((p) => {
-      p.toggleAttribute("data-open", p === panel);
-      p.querySelector("button").setAttribute("aria-expanded", p === panel);
-    });
-  panels.forEach((panel) => {
-    panel.addEventListener(
-      "pointerenter",
-      (e) => e.pointerType === "mouse" && open(panel),
-      { signal },
-    );
-    panel.addEventListener("focusin", () => open(panel), { signal });
-    panel.addEventListener("click", () => open(panel), { signal });
+  const update = () => {
+    const active = picked ?? items.findLast((el) => passed.has(el)) ?? items[0];
+    items.forEach((el) => el.toggleAttribute("data-active", el === active));
+    const from = prefix.parentElement.getBoundingClientRect().top;
+    const to = active.querySelector("h3").getBoundingClientRect().top;
+    prefix.style.translate = `0 ${to - from}px`;
+  };
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(({ target, isIntersecting }) =>
+        isIntersecting ? passed.add(target) : passed.delete(target),
+      );
+      update();
+    },
+    // counts every name above the middle of the screen
+    { rootMargin: "9999px 0px -50% 0px" },
+  );
+  items.forEach((el) => {
+    io.observe(el);
+    const pick = (value) => () => {
+      picked = value;
+      update();
+    };
+    el.addEventListener("pointerenter", pick(el), { signal });
+    el.addEventListener("pointerleave", pick(null), { signal });
+    el.addEventListener("focusin", pick(el), { signal });
+    el.addEventListener("focusout", pick(null), { signal });
+  });
+  const ro = new ResizeObserver(update);
+  ro.observe(prefix.parentElement);
+  signal.addEventListener("abort", () => {
+    io.disconnect();
+    ro.disconnect();
   });
 }
 
@@ -290,7 +303,6 @@ document.addEventListener("astro:page-load", () => {
     .forEach((el) => halftone(el, options));
   initReveal(options);
   initSeries(options);
-  initPanels(options);
   initCopyButtons(options);
   initContactForm(options);
   initCalendarBooking();

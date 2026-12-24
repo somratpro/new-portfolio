@@ -6,7 +6,32 @@ allowBuilds:
   sharp: true
   workerd: true
 
+# astro2tsx (used by `astro check`) needs @emnapi/runtime but doesn't declare it,
+# so pnpm can pair its 1.x core with the 2.x runtime Vite brings in, which crashes
+packageExtensions:
+  '@astrojs/astro2tsx@0.1.3':
+    dependencies:
+      '@emnapi/runtime': 1.11.3
+
 minimumReleaseAgeExclude:
   - '@astrojs/react@6.0.6'
   - astro@7.3.3
   - prettier-plugin-astro@1.0.1
+  - '@rolldown/binding-android-arm-eabi@1.6.0'
+  - '@rolldown/binding-android-arm64@1.6.0'
+  - '@rolldown/binding-darwin-arm64@1.6.0'
+  - '@rolldown/binding-darwin-x64@1.6.0'
+  - '@rolldown/binding-freebsd-x64@1.6.0'
+  - '@rolldown/binding-linux-arm-gnueabihf@1.6.0'
+  - '@rolldown/binding-linux-arm64-gnu@1.6.0'
+  - '@rolldown/binding-linux-arm64-musl@1.6.0'
+  - '@rolldown/binding-linux-ppc64-gnu@1.6.0'
+  - '@rolldown/binding-linux-s390x-gnu@1.6.0'
+  - '@rolldown/binding-linux-x64-gnu@1.6.0'
+  - '@rolldown/binding-linux-x64-musl@1.6.0'
+  - '@rolldown/binding-openharmony-arm64@1.6.0'
+  - '@rolldown/binding-wasm32-wasi@1.6.0'
+  - '@rolldown/binding-win32-arm64-msvc@1.6.0'
+  - '@rolldown/binding-win32-x64-msvc@1.6.0'
+  - rolldown@1.6.0
+  - vite@8.4.6

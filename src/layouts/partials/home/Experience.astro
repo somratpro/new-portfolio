@@ -16,7 +16,7 @@ const jobs = experience.jobs.map((job: Job) => ({
   from: Number.parseInt(job.period, 10),
 }));
 
-// Time served sets the width of each name: the longest role gets the widest
+// Time served sets how wide the letters are cut: the longest role gets the widest
 // cut of the display face (125%), the newest the narrowest (72%).
 const starts = jobs.map((j: { from: number }) => j.from);
 const first = Math.min(...starts);
@@ -26,7 +26,7 @@ const width = (from: number) => 125 - ((from - first) / span) * 53;
 
 <section id="experience" class="section wrap">
   <h2 class="heading">{experience.title}</h2>
-  <p class="mt-6 max-w-[40ch] text-lg">{experience.note}</p>
+  <p class="mt-6 max-w-[52ch]">{experience.note}</p>
 
   <ol class="mt-12 border-b border-border md:mt-16">
     {jobs.map((job: Job & { from: number }) => (

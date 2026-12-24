@@ -14,6 +14,15 @@ const statSchema = z.object({
   label: z.string(),
 });
 
+const productSchema = z.object({
+  name: z.string(),
+  tagline: z.string(),
+  description: z.string(),
+  image: z.string(),
+  alt: z.string(),
+  url: z.string(),
+});
+
 // Homepage collection schema
 const homepageCollection = defineCollection({
   loader: glob({ pattern: "**/-*.{md,mdx}", base: "src/content/homepage" }),
@@ -66,26 +75,21 @@ const homepageCollection = defineCollection({
           url: z.string(),
           stars: z.number(),
           language: z.string(),
+          featured: z.boolean().optional(),
           archived: z.boolean().optional(),
         }),
       ),
+    }),
+    work: z.object({
+      title: z.string(),
+      content: z.string(),
+      flagship: productSchema.extend({ role: z.string(), repoUrl: z.string() }),
+      items: z.array(productSchema),
     }),
     companyprojects: z.object({
       title: z.string(),
       content: z.string(),
       links: z.array(z.object({ label: z.string(), url: z.string() })),
-      flagship: z
-        .object({
-          name: z.string(),
-          badge: z.string(),
-          tagline: z.string(),
-          description: z.string(),
-          url: z.string(),
-          repoUrl: z.string(),
-          stars: z.number(),
-          techStack: z.array(z.string()),
-        })
-        .optional(),
       items: z.array(
         z.object({
           name: z.string(),
@@ -110,6 +114,8 @@ const homepageCollection = defineCollection({
         z.object({
           title: z.string(),
           description: z.string(),
+          // one checkable fact that backs the description up
+          proof: z.string(),
         }),
       ),
     }),

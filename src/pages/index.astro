@@ -9,6 +9,7 @@ import Hero from "@/partials/home/Hero.astro";
 import OpenSource from "@/partials/home/OpenSource.astro";
 import Services from "@/partials/home/Services.astro";
 import Skills from "@/partials/home/Skills.astro";
+import Work from "@/partials/home/Work.astro";
 
 const homepage = await getListPage("homepage", "-index");
 const {
@@ -20,6 +21,7 @@ const {
   companyprojects,
   opensource,
   services,
+  work,
   contact,
 } = homepage.data;
 ---
@@ -27,10 +29,13 @@ const {
 <Base>
   <Hero hero={hero} />
   <About about={about} />
+  <Services services={services} />
+  <Work work={work} />
+  <div id="opensource">
+    <CompanyProjects companyprojects={companyprojects} />
+    <OpenSource opensource={opensource} projects={projects} />
+  </div>
   <Experience experience={experience} />
   <Skills skills={skills} />
-  <CompanyProjects companyprojects={companyprojects} />
-  <OpenSource opensource={opensource} projects={projects} />
-  <Services services={services} />
   <Contact contact={contact} />
 </Base>

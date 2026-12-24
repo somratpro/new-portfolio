@@ -1,5 +1,4 @@
 ---
-import Button from "@/components/Button.astro";
 import { markdownify } from "@/lib/utils/textConverter";
 
 interface Repo {
@@ -11,7 +10,6 @@ interface Repo {
 }
 
 const { companyprojects } = Astro.props;
-const { flagship } = companyprojects;
 
 const repos: Repo[] = [...companyprojects.items].sort(
   (a: Repo, b: Repo) => b.stars - a.stars,
@@ -22,7 +20,7 @@ const size = (stars: number) => Math.sqrt(stars / repos[0].stars) * 25.6;
 const format = new Intl.NumberFormat("en");
 ---
 
-<section id="work" class="section pb-0! md:pb-0!">
+<section class="section pb-0! md:pb-0!">
   <div class="wrap">
     <h2 class="heading">{companyprojects.title}</h2>
     <p
@@ -59,39 +57,4 @@ const format = new Intl.NumberFormat("en");
       </ul>
     </div>
   </div>
-
-  {flagship && (
-    <article class="@container mt-20 bg-accent px-4 py-8 text-on-accent md:mt-32 md:px-8 md:py-14">
-      <h3 class="@container text-current">
-        <span class="cap-box block text-[16.2cqw] whitespace-nowrap uppercase font-stretch-125%">
-          <span class="block">{flagship.name}</span>
-        </span>
-      </h3>
-      <div class="mt-8 grid gap-8 md:mt-12 md:grid-cols-12">
-        <p class="text-2xl leading-tight font-semibold text-balance md:col-span-5 md:text-3xl">
-          {flagship.tagline}
-        </p>
-        <div class="md:col-span-6 md:col-start-7">
-          <p class="max-w-[58ch]">{flagship.description}</p>
-          <p class="mt-4 max-w-[58ch]">
-            {flagship.stars} stars. Built with{" "}
-            {new Intl.ListFormat("en").format(flagship.techStack)}.
-          </p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <Button
-              label="Visit Sitepins"
-              href={flagship.url}
-              class="border-on-accent! bg-on-accent! text-accent!"
-            />
-            <Button
-              label="View source"
-              href={flagship.repoUrl}
-              variant="outline-primary"
-              class="border-on-accent! text-on-accent!"
-            />
-          </div>
-        </div>
-      </div>
-    </article>
-  )}
 </section>

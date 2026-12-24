@@ -59,6 +59,10 @@ h6,
   @apply text-h6;
 }
 
+p {
+  @apply text-pretty;
+}
+
 b,
 strong {
   @apply font-semibold;

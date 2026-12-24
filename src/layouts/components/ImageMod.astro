@@ -14,6 +14,9 @@ interface Props {
   fit?: "cover" | "contain" | "fill" | "none" | "scale-down";
   class?: string;
   style?: any;
+  /** Widths to generate for srcset; needs `sizes` */
+  widths?: number[];
+  sizes?: string;
 }
 
 // Destructuring Astro.props to get the component's props
@@ -28,6 +31,8 @@ let {
   format,
   style,
   fit,
+  widths,
+  sizes,
 } = Astro.props;
 
 src = `/public${src}`;
@@ -45,19 +50,19 @@ const isValidPath = images[src] ? true : false;
   );
 ---
 
-{
-  isValidPath && (
-    <Image
-      src={images[src]() as Promise<{ default: ImageMetadata }>}
-      alt={alt}
-      width={width}
-      height={height}
-      loading={loading}
-      fit={fit ? fit : "contain"}
-      decoding={decoding}
-      class={className}
-      format={format}
-      style={style}
-    />
-  )
-}
+{isValidPath && (
+  <Image
+    src={images[src]() as Promise<{ default: ImageMetadata }>}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={loading}
+    fit={fit ? fit : "contain"}
+    decoding={decoding}
+    class={className}
+    format={format}
+    style={style}
+    widths={widths}
+    sizes={sizes}
+  />
+)}
