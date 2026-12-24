@@ -6,40 +6,50 @@ import sharp from "sharp";
 import config from "./src/config/config.json";
 import theme from "./src/config/theme.json";
 
-// Helper to parse font string format: "FontName:wght@400;500;600;700"
+// Parse the Google Fonts axis syntax used in theme.json, for example
+// "Anybody:wdth,wght@50..150,100..900" or "Inter:wght@400;600"
 function parseFontString(fontStr) {
-  const [name, weightPart] = fontStr.split(":");
-  let weights = [400]; // default weight
+  const [name, spec = ""] = fontStr.split(":");
+  const [axisNames = "", axisValues = ""] = spec.split("@");
+  const axes = axisNames.split(",");
+  const values = axisValues.split(",");
+  let weights = [400];
+  const variableAxis = {};
 
-  if (weightPart) {
-    // Extract weights from wght@400;500;600 format
-    const weightMatch = weightPart.match(/wght@?([\d;]+)/);
-    if (weightMatch) {
-      weights = weightMatch[1].split(";").map((w) => parseInt(w, 10));
+  axes.forEach((axis, i) => {
+    if (!values[i]) return;
+    const range = values[i].split("..");
+    if (axis === "wght") {
+      weights =
+        range.length === 2
+          ? [range.join(" ")]
+          : values[i].split(";").map((w) => parseInt(w, 10));
+    } else if (range.length === 2) {
+      variableAxis[axis] = [range];
     }
-  }
+  });
 
-  // remove + from font name and add space
-  const cleanName = name.replace(/\+/g, " ");
-  return { name: cleanName, weights };
+  return { name: name.replace(/\+/g, " "), weights, variableAxis };
 }
 
 // Build fonts configuration from theme.json
 const fontsConfig = Object.entries(theme.fonts.font_family)
   .filter(([key]) => !key.includes("_type")) // Filter out type entries
   .map(([key, fontStr]) => {
-    const { name, weights } = parseFontString(fontStr);
-    const typeKey = `${key}_type`;
-    const fallback = theme.fonts.font_family[typeKey] || "sans-serif";
+    const { name, weights, variableAxis } = parseFontString(fontStr);
+    const fallback = theme.fonts.font_family[`${key}_type`] || "sans-serif";
 
     return {
       name,
       cssVariable: `--font-${key}`,
       provider: fontProviders.google(),
       weights,
-      styles: name.toLowerCase().includes("outfit") ? ["normal"] : ["normal", "italic"],
+      styles: ["normal"],
       display: "swap",
       fallbacks: [fallback],
+      ...(Object.keys(variableAxis).length && {
+        options: { experimental: { variableAxis } },
+      }),
     };
   });
 

@@ -1,5 +1,4 @@
 ---
-const { source, className } = Astro.props;
 import DynamicIcon from "@/helpers/DynamicIcon";
 
 export interface ISocial {
@@ -7,22 +6,27 @@ export interface ISocial {
   icon: string;
   link: string;
 }
+
+interface Props {
+  source: ISocial[];
+  className?: string;
+}
+
+const { source, className } = Astro.props;
 ---
 
-<ul class={className}>
-  {
-    source.map((social: ISocial) => (
-      <li>
-        <a
-          aria-label={social.name}
-          href={social.link}
-          target="_blank"
-          rel="noopener noreferrer nofollow"
-        >
-          <span class="sr-only">{social.name}</span>
-          <DynamicIcon className="inline-block" icon={social.icon} />
-        </a>
-      </li>
-    ))
-  }
+<ul class:list={["flex flex-wrap gap-1", className]}>
+  {source.map((social) => (
+    <li>
+      <a
+        class="flex h-11 w-11 items-center justify-center text-xl text-text-dark transition-colors hover:bg-accent hover:text-on-accent"
+        aria-label={social.name}
+        href={social.link}
+        target="_blank"
+        rel="noopener noreferrer nofollow"
+      >
+        <DynamicIcon icon={social.icon} aria-hidden="true" />
+      </a>
+    </li>
+  ))}
 </ul>

@@ -19,25 +19,20 @@ const homepageCollection = defineCollection({
   loader: glob({ pattern: "**/-*.{md,mdx}", base: "src/content/homepage" }),
   schema: z.object({
     hero: z.object({
-      greeting: z.string(),
-      title: z.string(),
-      words: z.array(z.string()).optional(),
+      first_name: z.string(),
+      last_name: z.string(),
       content: z.string(),
-      location: z.string(),
-      availability: z.string(),
       buttons: z.array(buttonSchema),
-      marquee: z.array(z.string()),
     }),
     about: z.object({
-      subtitle: z.string(),
       title: z.string(),
       content: z.string(),
       image: z.string(),
       facts: z.array(z.object({ label: z.string(), value: z.string() })),
     }),
     experience: z.object({
-      subtitle: z.string(),
       title: z.string(),
+      button: buttonSchema,
       jobs: z.array(
         z.object({
           role: z.string(),
@@ -50,7 +45,6 @@ const homepageCollection = defineCollection({
       ),
     }),
     skills: z.object({
-      subtitle: z.string(),
       title: z.string(),
       groups: z.array(
         z.object({
@@ -60,9 +54,8 @@ const homepageCollection = defineCollection({
       ),
     }),
     projects: z.object({
-      subtitle: z.string(),
-      title: z.string(),
-      content: z.string(),
+      // shared name prefix of the self-hosting tools, e.g. "Hugging" + "Mes"
+      series: z.string(),
       github: z.string(),
       items: z.array(
         z.object({
@@ -76,7 +69,6 @@ const homepageCollection = defineCollection({
       ),
     }),
     companyprojects: z.object({
-      subtitle: z.string(),
       title: z.string(),
       content: z.string(),
       links: z.array(z.object({ label: z.string(), url: z.string() })),
@@ -105,28 +97,26 @@ const homepageCollection = defineCollection({
       ),
     }),
     opensource: z.object({
-      subtitle: z.string(),
       title: z.string(),
       content: z.string(),
       stats: z.array(statSchema),
       button: buttonSchema,
     }),
     services: z.object({
-      subtitle: z.string(),
       title: z.string(),
       items: z.array(
         z.object({
           title: z.string(),
           description: z.string(),
-          icon: z.string(),
         }),
       ),
     }),
     contact: z.object({
-      subtitle: z.string(),
       title: z.string(),
       content: z.string(),
       location: z.string(),
+      availability: z.string(),
+      email: z.string(),
       buttons: z.array(buttonSchema),
     }),
   }),

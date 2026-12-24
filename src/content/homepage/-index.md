@@ -1,77 +1,20 @@
 ---
 # Hero
 hero:
-  greeting: "Hi, I'm Somrat Sorkar."
-  title: "Building *elegant* things for the modern web."
-  words:
-    - "elegant"
-    - "fast"
-    - "scalable"
-    - "delightful"
-    - "resilient"
-    - "robust"
-    - "performant"
-    - "accessible"
-    - "intuitive"
-    - "reliable"
-    - "clean"
-    - "dynamic"
-    - "beautiful"
-    - "powerful"
-    - "responsive"
-    - "secure"
-    - "maintainable"
-    - "innovative"
-    - "seamless"
-    - "modular"
-    - "thoughtful"
-    - "meaningful"
-    - "purposeful"
-    - "polished"
-    - "adaptable"
-    - "timeless"
-    - "handcrafted"
-    - "exceptional"
-    - "efficient"
-    - "durable"
-    - "flexible"
-    - "impactful"
-  content: "Senior Web Developer, Dev Team Lead, and Core Maintainer of [Sitepins](https://sitepins.com) (open-source Git-based CMS). Shipping modern web apps, Jamstack platforms, and open-source tooling used by thousands of developers."
-  location: "Dhaka, Bangladesh"
-  availability: "Available for freelance & consulting"
+  first_name: "Somrat"
+  last_name: "Sorkar"
+  content: "Full stack JavaScript developer and AI engineer in Dhaka. I build web apps and AI agents, and I lead development of [Sitepins](https://sitepins.com), an open-source Git-based CMS."
   buttons:
     - enable: true
       label: "See my work"
       link: "/#work"
     - enable: true
-      label: "Book a Meeting"
+      label: "Book a meeting"
       link: "https://calendar.app.google/nPe1S6675KhJ6P9r8"
-    - enable: true
-      label: "Download CV"
-      link: "/somrat-cv.pdf"
-  marquee:
-    - "Sitepins"
-    - "Astro"
-    - "Hugo"
-    - "React"
-    - "Next.js"
-    - "Node.js"
-    - "TailwindCSS"
-    - "TypeScript"
-    - "JavaScript"
-    - "SCSS"
-    - "Bootstrap"
-    - "Jekyll"
-    - "MongoDB"
-    - "PostgreSQL"
-    - "Supabase"
-    - "AWS"
-    - "S3"
 
 # About
 about:
-  subtitle: "About"
-  title: "Quality is the *top priority*."
+  title: "I like knowing how things work."
   content: |
     I'm Abdul Monnaf (everyone calls me **Somrat**). For the last eight years I've been building for the web at Themefisher, where I lead the dev team behind three products: [themefisher.com](https://themefisher.com), [gethugothemes.com](https://gethugothemes.com) and [statichunt.com](https://statichunt.com).
 
@@ -85,12 +28,15 @@ about:
     - label: "Education"
       value: "BSc in Computer Science"
     - label: "Personality"
-      value: "ISTJ · The Logistician"
+      value: "ISTJ, the Logistician"
 
 # Experience
 experience:
-  subtitle: "Experience"
-  title: "Where I've *worked*"
+  title: "Five roles, and I'm still in all of them."
+  button:
+    enable: true
+    label: "Download CV"
+    link: "/somrat-cv.pdf"
   jobs:
     - role: "Dev Team Lead & Senior Web Developer"
       company: "Themefisher"
@@ -141,45 +87,50 @@ experience:
 
 # Skills
 skills:
-  subtitle: "Skills"
-  title: "Tools I *reach for*"
+  title: "JavaScript, front to back, with AI built in"
   groups:
+    - name: "AI engineering"
+      items:
+        - "AI agents"
+        - "MCP"
+        - "AI SDK"
+        - "OpenClaw"
+        - "Hermes"
+        - "n8n"
+        - "Claude Code"
     - name: "Frontend"
       items:
+        - "TypeScript"
         - "React"
         - "Next.js"
-        - "TailwindCSS"
-        - "SCSS"
-        - "Bootstrap"
-        - "TypeScript"
-    - name: "Static & Jamstack"
-      items:
         - "Astro"
         - "Hugo"
-        - "Jekyll"
-        - "MDX"
-    - name: "Backend & Cloud"
+        - "Tailwind CSS"
+        - "shadcn/ui"
+    - name: "Backend"
       items:
         - "Node.js"
+        - "Python"
         - "PostgreSQL"
+        - "Drizzle"
+        - "Prisma"
+        - "Better Auth"
         - "MongoDB"
         - "Supabase"
-        - "AWS"
-        - "S3"
-        - "REST APIs"
-    - name: "Practice"
+    - name: "Cloud and testing"
       items:
-        - "Team Leadership"
-        - "Code Review"
-        - "UX Design"
-        - "Performance & SEO"
+        - "Docker"
+        - "Cloudflare Workers"
+        - "Vercel"
+        - "AWS"
+        - "GitHub Actions"
+        - "Playwright"
+        - "Vitest"
 
 # Projects
 projects:
-  subtitle: "Selected Work"
-  title: "Open-source projects people *actually use*"
-  content: "A snapshot from [github.com/somratpro](https://github.com/somratpro), featuring self-hosting tools for HuggingFace Spaces, themes, and developer utilities."
   github: "https://github.com/somratpro"
+  series: "Hugging"
   items:
     - name: "somrat-hugo-theme"
       description: "A clean Hugo portfolio theme created from my personal portfolio, open-sourced for developers."
@@ -215,9 +166,8 @@ projects:
 
 # Company Projects
 companyprojects:
-  subtitle: "Team Projects"
-  title: "Open-source I *build at work*"
-  content: "Open-source platforms and starter ecosystems I lead development on at [Zeon Studio](https://zeon.studio) and [Sitepins](https://sitepins.com)."
+  title: "Open source I build at work"
+  content: "Starter kits I lead development on at [Zeon Studio](https://zeon.studio), each one sized by its GitHub stars."
   links:
     - label: "Sitepins on GitHub"
       url: "https://github.com/sitepins"
@@ -277,9 +227,8 @@ companyprojects:
 
 # Open Source
 opensource:
-  subtitle: "GitHub"
-  title: "Building in the *open*"
-  content: "My HuggingFace Spaces series (HuggingMes, HuggingClaw, Hugging8N and friends) helps developers run always-on agents, automation and tools completely free. Open source is how I learn, teach and give back."
+  title: "Building in the open"
+  content: "My HuggingFace Spaces series lets developers run always-on AI agents, deep research and automation for free. Open source is how I learn, teach and give back."
   stats:
     - value: 422
       suffix: "+"
@@ -288,8 +237,6 @@ opensource:
       label: "Public repositories"
     - value: 99
       label: "GitHub followers"
-    - value: 6
-      label: "Self-hosting tools"
   button:
     enable: true
     label: "Follow @somratpro"
@@ -297,31 +244,27 @@ opensource:
 
 # Services
 services:
-  subtitle: "Services"
-  title: "What I can *do for you*"
+  title: "What I can do for you"
   items:
-    - title: "Web Application Development"
-      description: "Full-stack applications with React, Next.js and Node.js, backed by PostgreSQL, Supabase or AWS, from clean architecture to smooth deployment."
-      icon: "FaCode"
-    - title: "Theme & Jamstack Development"
-      description: "Marketplace-quality themes and static sites with Astro, Hugo and TailwindCSS. Fast by default."
-      icon: "FaLayerGroup"
-    - title: "Performance & SEO"
-      description: "Core Web Vitals, 95+ PageSpeed scores and technical SEO baked into every build: speed is a feature."
-      icon: "FaGaugeHigh"
+    - title: "AI Agents & Automation"
+      description: "Always-on assistants and workflows with OpenClaw, Hermes, MCP and n8n, connected to the tools you already use and hosted where you choose."
+    - title: "Full Stack Web Applications"
+      description: "Products built with Next.js, React and Node.js on PostgreSQL, including the auth, payments and AI features around them."
+    - title: "Fast Websites & Themes"
+      description: "Astro, Next.js and Hugo sites with Tailwind CSS, 95+ PageSpeed scores and technical SEO from the first commit."
     - title: "Technical Leadership"
-      description: "Architecture, team leadership, code review and mentoring. Leading Themefisher's dev team since 2018."
-      icon: "FaUsers"
+      description: "Architecture, code review, mentoring and practical AI coding workflows. Leading Themefisher's dev team since 2018."
 
 # Contact
 contact:
-  subtitle: "Contact"
-  title: "Let's build something *great* together."
+  title: "Let's build something great together."
   content: "Have a project in mind, need a senior developer on your team, or just want to talk Jamstack? Drop me a message and I will get back to you promptly."
-  location: "Dhaka, Bangladesh · GMT+6"
+  location: "Dhaka, Bangladesh (GMT+6)"
+  availability: "Available for freelance and consulting"
+  email: "abdulmonnafsomrat@gmail.com"
   buttons:
     - enable: true
-      label: "Book 30-min Meeting"
+      label: "Book a meeting"
       link: "https://calendar.app.google/nPe1S6675KhJ6P9r8"
     - enable: true
       label: "Download CV"

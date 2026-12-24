@@ -1,12 +1,29 @@
-@utility bg-gradient {
-  @apply bg-linear-to-b from-[rgba(249,249,249,1)] from-[0.53%] to-white to-[83.28%] dark:from-darkmode-light dark:to-darkmode-body;
+/* page gutter: sections run the full width of the viewport */
+@utility wrap {
+  @apply w-full px-4 md:px-8;
+}
+
+/* line box cropped to the display font's cap height (0.675em), so stacked
+   and edge-aligned words sit exactly on their letterforms */
+@utility cap-box {
+  height: 0.675em;
+  line-height: 0.675;
+  & > * {
+    position: relative;
+    top: 0.06em;
+  }
+}
+
+/* section headings */
+@utility heading {
+  @apply text-[clamp(2.25rem,5.2vw,4.75rem)] leading-[0.98];
 }
 
 /* form style */
 @utility form-input {
-  @apply w-full rounded-xl border border-border/80 bg-light/70 px-4 py-3 text-sm text-text-dark placeholder:text-text-light/70 transition-all focus:border-accent focus:bg-body focus:ring-2 focus:ring-accent/20 focus:outline-none dark:border-darkmode-border/80 dark:bg-darkmode-light/70 dark:text-darkmode-text dark:placeholder:text-darkmode-text-light/70 dark:focus:border-darkmode-accent dark:focus:bg-darkmode-body dark:focus:ring-darkmode-accent/20;
+  @apply w-full rounded-none border-2 border-primary bg-light px-4 py-3 text-base text-text-dark transition-colors placeholder:text-text-light focus:border-primary focus:bg-body focus:ring-0 focus:outline-3 focus:outline-offset-2 focus:outline-primary;
 }
 
 @utility form-label {
-  @apply mb-2 block text-xs font-semibold uppercase tracking-wider text-text-dark dark:text-darkmode-text-dark;
+  @apply mb-2 block text-base font-semibold text-text-dark;
 }

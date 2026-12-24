@@ -1,52 +1,31 @@
 ---
-import DynamicIcon from "@/helpers/DynamicIcon";
-import { markdownify } from "@/lib/utils/textConverter";
-
 const { services } = Astro.props;
-
-interface Service {
-  title: string;
-  description: string;
-  icon: string;
-}
 ---
 
-<section id="services" class="section scroll-mt-24 pt-4">
-  <div class="container">
-    <h2
-      class="reveal mb-12 font-secondary text-3xl font-bold tracking-tight text-text-dark md:text-4xl lg:text-5xl [&_em]:text-accent [&_em]:not-italic dark:text-darkmode-text-dark dark:[&_em]:text-darkmode-accent"
-      set:html={markdownify(services.title)}
-      data-reveal
-      style="--reveal-delay:.06s"
-    />
-
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-      {
-        services.items.map((service: Service, index: number) => (
-          <div
-            class="reveal"
-            data-reveal
-            style={`--reveal-delay:${(index % 2) * 0.08}s`}
-          >
-            <div class="group flex h-full gap-5 rounded-2xl border border-border/80 bg-light/30 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:bg-light/70 hover:shadow-xs dark:border-darkmode-border/80 dark:bg-darkmode-light/30 dark:hover:border-darkmode-accent/50 dark:hover:bg-darkmode-light/70">
-              <span
-                class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent transition-colors group-hover:bg-accent group-hover:text-white dark:bg-darkmode-accent/10 dark:text-darkmode-accent dark:group-hover:bg-darkmode-accent dark:group-hover:text-darkmode-body"
-                aria-hidden="true"
-              >
-                <DynamicIcon icon={service.icon} className="h-5 w-5" />
-              </span>
-              <div>
-                <h3 class="mb-2 text-lg font-bold text-text-dark transition-colors group-hover:text-accent dark:text-darkmode-text-dark dark:group-hover:text-darkmode-accent">
-                  {service.title}
-                </h3>
-                <p class="text-sm leading-relaxed text-text dark:text-darkmode-text">
-                  {service.description}
-                </p>
-              </div>
-            </div>
-          </div>
-        ))
-      }
-    </div>
+<section id="services" class="section wrap">
+  <h2 class="heading max-w-[12ch]">{services.title}</h2>
+  <div class="mt-12 flex flex-col gap-1.5 md:mt-16 lg:h-104 lg:flex-row">
+    {services.items.map(
+      (item: { title: string; description: string }, i: number) => (
+        <article
+          data-panel
+          data-open={i === 0 || undefined}
+          class="group relative flex min-w-0 flex-1 basis-0 cursor-default flex-col justify-between gap-6 overflow-hidden bg-light p-6 transition-[flex-grow,background-color,color] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] max-lg:flex-auto lg:data-open:grow-[2.6] lg:data-open:bg-primary lg:data-open:text-body"
+        >
+          <h3 class="text-3xl leading-[1.02] transition-[font-stretch,color] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] lg:max-w-[11ch] lg:text-[clamp(1.75rem,2.6vw,2.75rem)] lg:font-stretch-50% lg:group-data-open:text-body lg:group-data-open:font-stretch-100%">
+            <button
+              type="button"
+              aria-expanded={i === 0}
+              class="text-left focus-visible:outline-current max-lg:pointer-events-none"
+            >
+              {item.title}
+            </button>
+          </h3>
+          <p class="max-w-[46ch] transition-opacity duration-300 lg:absolute lg:bottom-6 lg:left-6 lg:w-[min(46ch,34vw)] lg:opacity-0 lg:group-data-open:opacity-100 lg:group-data-open:delay-200">
+            {item.description}
+          </p>
+        </article>
+      ),
+    )}
   </div>
 </section>

@@ -1,42 +1,17 @@
 ---
-import { markdownify } from "@/lib/utils/textConverter";
-
 const { skills } = Astro.props;
 ---
 
-<section id="skills" class="section scroll-mt-24 pt-4">
-  <div class="container">
-    <h2
-      class="reveal mb-12 font-secondary text-3xl font-bold tracking-tight text-text-dark md:text-4xl lg:text-5xl [&_em]:text-accent [&_em]:not-italic dark:text-darkmode-text-dark dark:[&_em]:text-darkmode-accent"
-      set:html={markdownify(skills.title)}
-      data-reveal
-      style="--reveal-delay:.06s"
-    />
-
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        skills.groups.map(
-          (group: { name: string; items: string[] }, index: number) => (
-            <div
-              class="reveal rounded-2xl border border-border/80 bg-light/30 p-6 transition-all duration-300 hover:border-accent/40 hover:bg-light/60 dark:border-darkmode-border/80 dark:bg-darkmode-light/30 dark:hover:border-darkmode-accent/40 dark:hover:bg-darkmode-light/60"
-              data-reveal
-              data-spotlight
-              style={`--reveal-delay:${index * 0.06}s`}
-            >
-              <h3 class="mb-4 font-mono text-xs font-semibold tracking-wider text-text-light uppercase dark:text-darkmode-text-light">
-                {group.name}
-              </h3>
-              <div class="flex flex-wrap gap-2">
-                {group.items.map((item: string) => (
-                  <span class="inline-flex items-center rounded-lg border border-border/70 bg-body/80 px-2.5 py-1 text-xs font-medium text-text-dark transition-colors hover:border-accent/40 hover:text-accent dark:border-darkmode-border/70 dark:bg-darkmode-body/80 dark:text-darkmode-text dark:hover:text-darkmode-accent">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ),
-        )
-      }
-    </div>
-  </div>
+<section class="section wrap">
+  <h2 class="heading">{skills.title}</h2>
+  <dl class="mt-12 grid gap-x-8 gap-y-12 md:mt-16 md:grid-cols-2">
+    {skills.groups.map((group: { name: string; items: string[] }) => (
+      <div>
+        <dt class="text-text-light">{group.name}</dt>
+        <dd class="mt-2 max-w-[22ch] font-secondary text-[clamp(1.6rem,3.4vw,3.25rem)] leading-[1.06] font-bold text-text-dark font-stretch-62%">
+          {group.items.join(", ")}
+        </dd>
+      </div>
+    ))}
+  </dl>
 </section>

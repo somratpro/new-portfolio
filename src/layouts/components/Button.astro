@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"a">, "class"> {
+  label: string;
+  href: string;
+  variant?: "primary" | "outline-primary";
+  small?: boolean;
+  class?: string;
+}
+
+const {
+  label,
+  href,
+  variant = "primary",
+  small,
+  class: className,
+  ...rest
+} = Astro.props;
+const external = href.startsWith("http");
+// booking links open the calendar dialog when scripts are available
+const booking = /calendar\.(app\.)?google/.test(href);
+---
+
+<a
+  class:list={["btn", `btn-${variant}`, small && "btn-sm", className]}
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
+  data-calendar-booking={booking ? "30" : undefined}
+  {...rest}
+>
+  <span class="stretch-label" data-label={label}>
+    {label}
+  </span>
+</a>

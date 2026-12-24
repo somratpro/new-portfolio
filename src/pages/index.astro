@@ -7,7 +7,6 @@ import Contact from "@/partials/home/Contact.astro";
 import Experience from "@/partials/home/Experience.astro";
 import Hero from "@/partials/home/Hero.astro";
 import OpenSource from "@/partials/home/OpenSource.astro";
-import Projects from "@/partials/home/Projects.astro";
 import Services from "@/partials/home/Services.astro";
 import Skills from "@/partials/home/Skills.astro";
 
@@ -30,9 +29,8 @@ const {
   <About about={about} />
   <Experience experience={experience} />
   <Skills skills={skills} />
-  <Projects projects={projects} />
   <CompanyProjects companyprojects={companyprojects} />
-  <OpenSource opensource={opensource} />
+  <OpenSource opensource={opensource} projects={projects} />
   <Services services={services} />
   <Contact contact={contact} />
 </Base>

@@ -47,16 +47,19 @@ const { title, meta_title, description, image, noindex, canonical } =
     <link rel="apple-touch-icon" href={config.site.favicon} />
     <!-- theme meta -->
     <meta name="theme-name" content="somrat-portfolio" />
-    <meta name="msapplication-TileColor" content="#09090b" />
+    <meta
+      name="msapplication-TileColor"
+      content={theme.colors.darkmode.theme_color.body}
+    />
     <meta
       name="theme-color"
       media="(prefers-color-scheme: light)"
-      content="#ffffff"
+      content={theme.colors.default.theme_color.body}
     />
     <meta
       name="theme-color"
       media="(prefers-color-scheme: dark)"
-      content="#09090b"
+      content={theme.colors.darkmode.theme_color.body}
     />
     <script is:inline>
       document.documentElement.classList.add("js");
@@ -165,11 +168,11 @@ const { title, meta_title, description, image, noindex, canonical } =
     />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body class="flex flex-col min-h-screen">
+  <body class="flex min-h-svh flex-col overflow-x-clip">
     {/* skip navigation link */}
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-accent dark:focus:bg-darkmode-primary dark:focus:text-text-dark dark:focus:ring-darkmode-accent"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-accent focus:px-5 focus:py-2.5 focus:font-semibold focus:text-on-accent"
     >
       Skip to content
     </a>

@@ -7,55 +7,27 @@
 /* Auto-generated theme from "theme.json"*/
 @import "./generated-theme.css";
 
-@import "./safe.css";
 @import "./utilities.css";
-
-/* animation tokens used via animate-* utilities */
-@theme {
-  --animate-marquee: marquee 38s linear infinite;
-  --animate-word-rise: word-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  --animate-orb-float: orb-float 16s ease-in-out infinite alternate;
-  --animate-pulse-dot: pulse-dot 2.4s ease-out infinite;
-
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  /* the entrance uses the translate-y-[...] utility, which Tailwind v4
-     compiles to the standalone `translate` property: animate that same
-     property here, not `transform`, or the two never interact */
-  @keyframes word-rise {
-    to {
-      translate: 0 0;
-    }
-  }
-
-  @keyframes orb-float {
-    from {
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-    to {
-      transform: translate3d(-6rem, 4rem, 0) scale(1.08);
-    }
-  }
-
-  @keyframes pulse-dot {
-    0% {
-      box-shadow: 0 0 0 0 rgb(34 197 94 / 0.45);
-    }
-    70% {
-      box-shadow: 0 0 0 9px transparent;
-    }
-    100% {
-      box-shadow: 0 0 0 0 transparent;
-    }
-  }
-}
 
 @layer base {
   @import "./base.css";
+}
+
+/* dark mode swaps the two inks at token level, so `bg-body`, `text-primary`
+   and friends follow the theme without a `dark:` twin on every utility */
+@layer base {
+  .dark {
+    color-scheme: dark;
+    --color-primary: var(--color-darkmode-primary);
+    --color-body: var(--color-darkmode-body);
+    --color-border: var(--color-darkmode-border);
+    --color-light: var(--color-darkmode-light);
+    --color-dark: var(--color-darkmode-dark);
+    --color-accent: var(--color-darkmode-accent);
+    --color-text: var(--color-darkmode-text);
+    --color-text-dark: var(--color-darkmode-text-dark);
+    --color-text-light: var(--color-darkmode-text-light);
+  }
 }
 
 @layer components {

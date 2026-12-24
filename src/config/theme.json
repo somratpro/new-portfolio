@@ -2,40 +2,42 @@
   "colors": {
     "default": {
       "theme_color": {
-        "primary": "#0f172a",
-        "body": "#ffffff",
-        "border": "#e2e8f0",
-        "light": "#f8fafc",
-        "dark": "#0f172a",
-        "accent": "#2563eb"
+        "primary": "#141414",
+        "body": "#d0d0d0",
+        "border": "#a3a3a3",
+        "light": "#e2e2e2",
+        "dark": "#141414",
+        "accent": "#ff4f1f",
+        "on_accent": "#141414"
       },
       "text_color": {
-        "text": "#475569",
-        "text_dark": "#0f172a",
-        "text_light": "#64748b"
+        "text": "#2b2b2b",
+        "text_dark": "#141414",
+        "text_light": "#474747"
       }
     },
     "darkmode": {
       "theme_color": {
-        "primary": "#f8fafc",
-        "body": "#09090b",
-        "border": "#27272a",
-        "light": "#18181b",
-        "dark": "#f8fafc",
-        "accent": "#38bdf8"
+        "primary": "#d9d9d9",
+        "body": "#1c1c1c",
+        "border": "#4d4d4d",
+        "light": "#2b2b2b",
+        "dark": "#d9d9d9",
+        "accent": "#ff4f1f",
+        "on_accent": "#141414"
       },
       "text_color": {
-        "text": "#a1a1aa",
-        "text_dark": "#f8fafc",
-        "text_light": "#71717a"
+        "text": "#c9c9c9",
+        "text_dark": "#e6e6e6",
+        "text_light": "#a6a6a6"
       }
     }
   },
   "fonts": {
     "font_family": {
-      "primary": "Plus+Jakarta+Sans:wght@400;500;600",
+      "primary": "Familjen+Grotesk:wght@400..700",
       "primary_type": "sans-serif",
-      "secondary": "Outfit:wght@500;600;700;800",
+      "secondary": "Anybody:wdth,wght@50..150,100..900",
       "secondary_type": "sans-serif"
     },
     "font_size": {

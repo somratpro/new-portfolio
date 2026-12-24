@@ -1,0 +1,35 @@
+---
+// A word that always fills its container. Letters under the pointer widen and
+// the others give way (src/scripts/elastic.js). Decorative: pair it with real
+// text for assistive tech.
+interface Props {
+  word: string;
+  /** Width of the word in em at rest: lower is taller and more condensed */
+  em: number;
+  /** Print the live width of every letter above the word */
+  readout?: boolean;
+  class?: string;
+}
+
+const { word, em, readout, class: className } = Astro.props;
+---
+
+<div class:list={["@container select-none", className]} aria-hidden="true">
+  {readout && (
+    <p class="mb-5 flex flex-wrap justify-between gap-x-8 gap-y-1 font-mono text-[min(0.8rem,3.1vw)] leading-snug text-text-light md:mb-7 md:text-sm">
+      <code>letters.map((l) =&gt; l.style.fontStretch)</code>
+      <code data-elastic-readout class="whitespace-pre text-text-dark">
+        {JSON.stringify([...word].map(() => "62%")).replaceAll(",", ", ")}
+      </code>
+    </p>
+  )}
+  <div
+    data-elastic-word
+    class="cap-box flex w-full justify-between font-secondary font-extrabold whitespace-pre text-primary uppercase font-stretch-62%"
+    style={`font-size:min(${(100 / em).toFixed(2)}cqw, 72svh)`}
+  >
+    {[...word].map((letter) => (
+      <span data-letter>{letter}</span>
+    ))}
+  </div>
+</div>
