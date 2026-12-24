@@ -18,14 +18,15 @@
   @apply font-stretch-125%;
 }
 
-/* career names: width stands for time served, and they stretch out to it */
+/* career names: width stands for time served, and they stretch out to it.
+   They start narrower than the narrowest one ends, so every name moves. */
 .tenure {
   font-stretch: var(--tenure);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html.js .tenure {
-    font-stretch: 60%;
+    font-stretch: 50%;
     transition: font-stretch 1.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
 

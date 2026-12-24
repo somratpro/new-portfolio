@@ -16,7 +16,7 @@ hero:
 about:
   title: "I like knowing how things work."
   content: |
-    I'm Abdul Monnaf (everyone calls me **Somrat**). For the last eight years I've been building for the web at Themefisher, where I lead the dev team behind three products: [themefisher.com](https://themefisher.com), [gethugothemes.com](https://gethugothemes.com) and [statichunt.com](https://statichunt.com).
+    I'm Abdul Monnaf (everyone calls me **Somrat**). I've been building for the web for 9+ years, most of them at Themefisher, where I lead the dev team behind three products: [themefisher.com](https://themefisher.com), [gethugothemes.com](https://gethugothemes.com) and [statichunt.com](https://statichunt.com).
 
     I'm interested in emerging technologies, and I always dig into how things really operate. Whatever I ship, I make sure it delivers the finest user experience possible: to me, quality is the top priority.
   image: "/images/somrat.jpg"

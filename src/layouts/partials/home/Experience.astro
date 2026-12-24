@@ -17,11 +17,11 @@ const jobs = experience.jobs.map((job: Job) => ({
 }));
 
 // Time served sets the width of each name: the longest role gets the widest
-// cut of the display face (125%), the newest the narrowest (60%).
+// cut of the display face (125%), the newest the narrowest (72%).
 const starts = jobs.map((j: { from: number }) => j.from);
 const first = Math.min(...starts);
 const span = Math.max(...starts) - first || 1;
-const width = (from: number) => 125 - ((from - first) / span) * 65;
+const width = (from: number) => 125 - ((from - first) / span) * 53;
 ---
 
 <section id="experience" class="section wrap">
