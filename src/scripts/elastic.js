@@ -100,7 +100,15 @@ export function elasticWord(root, { signal, still }) {
 
   const paint = () => {
     const axes = fill(metrics, springs, widthEm);
-    letters.forEach((l, i) => paintLetter(l, axes[i], springs[i].x));
+    const widths = metrics.map((m, i) => widthAt(m, axes[i]));
+    // whatever the axis limits leave over is shared out between the letters
+    const spare = widthEm - widths.reduce((a, b) => a + b, 0);
+    let x = 0;
+    letters.forEach((l, i) => {
+      paintLetter(l, axes[i], springs[i].x);
+      l.style.translate = `${x.toFixed(4)}em 0`;
+      x += widths[i] + spare / (n - 1);
+    });
     if (readout) {
       const widths = letters.map((l) =>
         `"${Math.round(parseFloat(l.style.fontStretch))}%"`.padStart(7),
@@ -129,6 +137,13 @@ export function elasticWord(root, { signal, still }) {
   }, signal);
 
   resize();
+  // placed by transform, not by flow: letters pushing each other along would
+  // count as layout shift on every frame
+  root.style.position = "relative";
+  letters.forEach((l) => {
+    l.style.position = "absolute";
+    l.style.left = "0";
+  });
   paint();
   new ResizeObserver(() => {
     resize();
