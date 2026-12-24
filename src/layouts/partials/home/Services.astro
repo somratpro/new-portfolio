@@ -3,7 +3,7 @@ const { services } = Astro.props;
 ---
 
 <section id="services" class="section wrap">
-  <h2 class="heading max-w-[12ch]">{services.title}</h2>
+  <h2 class="heading">{services.title}</h2>
   <div class="mt-12 flex flex-col gap-1.5 md:mt-16 lg:h-104 lg:flex-row">
     {services.items.map(
       (item: { title: string; description: string }, i: number) => (

@@ -30,7 +30,7 @@ const { about } = Astro.props;
   </button>
 
   <div class="px-4 md:col-span-6 md:pr-8 md:pl-0">
-    <h2 class="heading max-w-[11ch]">{about.title}</h2>
+    <h2 class="heading">{about.title}</h2>
     <div
       class="mt-8 max-w-[58ch] space-y-5"
       set:html={markdownify(about.content, true)}

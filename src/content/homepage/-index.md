@@ -3,14 +3,14 @@
 hero:
   first_name: "Somrat"
   last_name: "Sorkar"
-  content: "Full stack JavaScript developer and AI engineer in Dhaka. I build web apps and AI agents, and I lead development of [Sitepins](https://sitepins.com), an open-source Git-based CMS."
+  content: "I’ll build your web app, AI agent or website, from first idea to launch. Full stack JavaScript developer and AI engineer, 9+ years in, leading development of [Sitepins](https://sitepins.com)."
   buttons:
+    - enable: true
+      label: "Book a call"
+      link: "https://calendar.app.google/nPe1S6675KhJ6P9r8"
     - enable: true
       label: "See my work"
       link: "/#work"
-    - enable: true
-      label: "Book a meeting"
-      link: "https://calendar.app.google/nPe1S6675KhJ6P9r8"
 
 # About
 about:
@@ -18,7 +18,7 @@ about:
   content: |
     I'm Abdul Monnaf (everyone calls me **Somrat**). I've been building for the web for 9+ years, most of them at Themefisher, where I lead the dev team behind three products: [themefisher.com](https://themefisher.com), [gethugothemes.com](https://gethugothemes.com) and [statichunt.com](https://statichunt.com).
 
-    I'm interested in emerging technologies, and I always dig into how things really operate. Whatever I ship, I make sure it delivers the finest user experience possible: to me, quality is the top priority.
+    I dig into how something really works before I change it, so you get the cause fixed and not a patch over it. Quality is my top priority, from the first commit to how it feels in your users' hands.
   image: "/images/somrat.jpg"
   facts:
     - label: "Location"
@@ -180,17 +180,17 @@ projects:
     - name: "HuggingMes"
       description: "Run the Hermes agent for free on a HuggingFace Space with always-on availability."
       url: "https://github.com/somratpro/HuggingMes"
-      stars: 153
+      stars: 155
       language: "JavaScript"
     - name: "HuggingClaw"
       description: "Always-on AI assistant on HuggingFace Spaces with multi-model support, Telegram sync, and auto keep-alive."
       url: "https://github.com/somratpro/HuggingClaw"
-      stars: 68
+      stars: 69
       language: "JavaScript"
     - name: "Hugging8N"
       description: "Self-hosted n8n workflow automation running on a free HuggingFace Space."
       url: "https://github.com/somratpro/Hugging8N"
-      stars: 37
+      stars: 36
       language: "Python"
     - name: "HuggingPost"
       description: "Self-hosted Postiz social media scheduler on a free HuggingFace Space."
@@ -205,8 +205,8 @@ projects:
 
 # Company Projects
 companyprojects:
-  title: "Open source I build at work"
-  content: "Starter kits I lead development on at [Zeon Studio](https://zeon.studio), each one sized by its GitHub stars."
+  title: "Open source I build at work"
+  content: "Starter kits I lead development on at [Zeon Studio](https://zeon.studio), starred more than 3,400 times on GitHub. The bigger the name, the more stars it has."
   links:
     - label: "Sitepins on GitHub"
       url: "https://github.com/sitepins"
@@ -219,7 +219,7 @@ companyprojects:
     description: "An open-source, Git-based headless CMS for Astro, Next.js, and Hugo. Connect a repository and edit content with zero schema setup, committing directly back to Git."
     url: "https://sitepins.com"
     repoUrl: "https://github.com/sitepins/sitepins"
-    stars: 193
+    stars: 215
     techStack:
       - "TypeScript"
       - "Astro"
@@ -230,19 +230,19 @@ companyprojects:
     - name: "hugoplate"
       description: "Free Hugo + Tailwind CSS v4 starter template that eliminates hours of boilerplate setup."
       url: "https://github.com/zeon-studio/hugoplate"
-      stars: 1595
+      stars: 1596
       language: "JavaScript"
       company: "Zeon Studio"
     - name: "astroplate"
       description: "Free Astro + TailwindCSS + TypeScript starter template to jump-start new Astro projects."
       url: "https://github.com/zeon-studio/astroplate"
-      stars: 1218
+      stars: 1233
       language: "Astro"
       company: "Zeon Studio"
     - name: "nextplate"
       description: "Free Next.js + TailwindCSS starter template covering almost everything a new project needs."
       url: "https://github.com/zeon-studio/nextplate"
-      stars: 519
+      stars: 518
       language: "TypeScript"
       company: "Zeon Studio"
     - name: "windplate"
@@ -254,7 +254,7 @@ companyprojects:
     - name: "open-hr"
       description: "Open-source HR platform for startups covering employees, payroll, assets and tools."
       url: "https://github.com/zeon-studio/open-hr"
-      stars: 46
+      stars: 47
       language: "TypeScript"
       company: "Zeon Studio"
     - name: "authplate"
@@ -269,7 +269,7 @@ opensource:
   title: "Building in the open"
   content: "My HuggingFace Spaces series lets developers run always-on AI agents, deep research and automation for free. Open source is how I learn, teach and give back."
   stats:
-    - value: 422
+    - value: 438
       suffix: "+"
       label: "GitHub stars earned"
     - value: 17
@@ -283,27 +283,27 @@ opensource:
 
 # Services
 services:
-  title: "What I can do for you"
+  title: "What you can hire me for"
   items:
     - title: "AI Agents & Automation"
-      description: "Always-on assistants and workflows with OpenClaw, Hermes, MCP and n8n, connected to the tools you already use and hosted where you choose."
+      description: "Hand your repetitive work to an agent that never clocks off. I connect OpenClaw, Hermes, MCP and n8n to the tools you already use, hosted where you choose."
     - title: "Full Stack Web Applications"
-      description: "Products built with Next.js, React and Node.js on PostgreSQL, including the auth, payments and AI features around them."
+      description: "One developer for your whole product, from database to interface. Next.js, React, Node.js and PostgreSQL, with auth, payments and AI features built in."
     - title: "Fast Websites & Themes"
-      description: "Astro, Next.js and Hugo sites with Tailwind CSS, 95+ PageSpeed scores and technical SEO from the first commit."
+      description: "A site your visitors don't wait for and search engines can read. Built with Astro, Next.js or Hugo, with 95+ PageSpeed scores and technical SEO from the first commit."
     - title: "Technical Leadership"
-      description: "Architecture, code review, mentoring and practical AI coding workflows. Leading Themefisher's dev team since 2018."
+      description: "Senior judgement for your team without a full-time hire: architecture, code review, mentoring and AI coding workflows. I've led Themefisher's dev team since 2018."
 
 # Contact
 contact:
-  title: "Let's build something great together."
-  content: "Have a project in mind, need a senior developer on your team, or just want to talk Jamstack? Drop me a message and I will get back to you promptly."
+  title: "Tell me what you need built."
+  content: "Send a few lines about your project, your deadline and what's getting in the way. I'll get back to you promptly. If you'd rather talk it through, book a call."
   location: "Dhaka, Bangladesh (GMT+6)"
   availability: "Available for freelance and consulting"
   email: "abdulmonnafsomrat@gmail.com"
   buttons:
     - enable: true
-      label: "Book a meeting"
+      label: "Book a call"
       link: "https://calendar.app.google/nPe1S6675KhJ6P9r8"
     - enable: true
       label: "Download CV"

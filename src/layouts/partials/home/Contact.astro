@@ -12,7 +12,7 @@ const { contact } = Astro.props;
   class="section wrap grid gap-x-8 gap-y-14 lg:grid-cols-12"
 >
   <div class="lg:col-span-6">
-    <h2 class="heading max-w-[11ch]">{contact.title}</h2>
+    <h2 class="heading">{contact.title}</h2>
     <p class="mt-8 max-w-[46ch]">{contact.content}</p>
     <div class="mt-8 flex flex-wrap gap-3">
       {contact.buttons
@@ -86,7 +86,7 @@ const { contact } = Astro.props;
         required
       ></textarea>
       <p id="message-hint" class="mt-2 text-base text-text-light">
-        A few lines about your project or team is plenty.
+        What are you building, and when do you need it?
       </p>
     </div>
     <input
