@@ -7,7 +7,7 @@ const { about } = Astro.props;
 
 <section
   id="about"
-  class="section grid items-end gap-x-8 gap-y-10 max-lg:pt-4 md:grid-cols-12 md:max-lg:items-start md:max-lg:pt-12 lg:gap-x-16"
+  class="section grid scroll-mt-12 items-start gap-x-8 gap-y-10 max-md:pt-4 md:grid-cols-12 md:pt-12 lg:items-center lg:scroll-mt-0 lg:gap-x-16 lg:pt-20"
 >
   {/* the photo prints as halftone; src/scripts/halftone.js opens it */}
   <button
@@ -15,7 +15,7 @@ const { about } = Astro.props;
     data-halftone
     aria-pressed="false"
     aria-label="Show the photo in full"
-    class="relative block aspect-13/16 w-[88%] cursor-crosshair overflow-hidden bg-body text-primary md:col-span-6 md:w-full md:max-lg:sticky md:max-lg:top-24"
+    class="relative block aspect-13/16 w-[88%] cursor-crosshair overflow-hidden bg-body text-primary md:col-span-6 md:w-full md:max-lg:sticky md:max-lg:top-24 lg:w-[min(100%,calc((100svh-9rem)*13/16))] lg:min-w-96 lg:justify-self-center"
   >
     <ImageMod
       src={about.image}
