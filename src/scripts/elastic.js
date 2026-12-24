@@ -33,6 +33,34 @@ function measure(host, text) {
 const widthAt = (m, axis) => m.lo + m.slope * (axis - MIN);
 const axisFor = (m, em) => clamp(MIN + (em - m.lo) / m.slope, MIN, MAX);
 
+/** Axis value per letter: each keeps its own push, and a shared base is solved
+ *  so that together they fill `widthEm` exactly. */
+function fill(metrics, springs, widthEm) {
+  const axis = (i, base) => clamp(base + springs[i].x, MIN, MAX);
+  let lo = MIN - 130;
+  let hi = MAX;
+  for (let k = 0; k < 16; k++) {
+    const mid = (lo + hi) / 2;
+    const sum = metrics.reduce((w, m, i) => w + widthAt(m, axis(i, mid)), 0);
+    if (sum < widthEm) lo = mid;
+    else hi = mid;
+  }
+  return metrics.map((_, i) => axis(i, lo));
+}
+
+function paintLetter(el, axis, push) {
+  el.style.fontStretch = `${axis.toFixed(2)}%`;
+  // the accent follows attention: the wider the push, the stronger it is
+  const heat = clamp(push * 1.1, 0, 100);
+  el.style.color =
+    heat > 1
+      ? `color-mix(in oklab, var(--color-accent) ${heat.toFixed(0)}%, currentColor)`
+      : "";
+}
+
+const canHover = () =>
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
 /** Runs `frame(dt)` until it returns false; `wake` restarts it. */
 function loop(frame, signal) {
   let id = 0;
@@ -56,8 +84,7 @@ export function elasticWord(root, { signal, still }) {
   const n = letters.length;
   const metrics = letters.map((l) => measure(root, l.textContent));
   const springs = letters.map(() => ({ x: 0, v: 0 }));
-  const touch = !window.matchMedia("(hover: hover) and (pointer: fine)")
-    .matches;
+  const touch = !canHover();
 
   // the hero prints the values this script is setting, as it sets them
   const readout = root.parentElement.querySelector("[data-elastic-readout]");
@@ -71,27 +98,9 @@ export function elasticWord(root, { signal, still }) {
     widthEm = root.clientWidth / parseFloat(getComputedStyle(root).fontSize);
   };
 
-  // find the shared axis value that makes the letters fill the line exactly
   const paint = () => {
-    const axis = (i, base) => clamp(base + springs[i].x, MIN, MAX);
-    let lo = MIN - 130;
-    let hi = MAX;
-    for (let k = 0; k < 16; k++) {
-      const mid = (lo + hi) / 2;
-      let sum = 0;
-      for (let i = 0; i < n; i++) sum += widthAt(metrics[i], axis(i, mid));
-      if (sum < widthEm) lo = mid;
-      else hi = mid;
-    }
-    letters.forEach((l, i) => {
-      l.style.fontStretch = `${axis(i, lo).toFixed(2)}%`;
-      // the accent follows attention: the wider the push, the stronger it is
-      const heat = clamp(springs[i].x * 1.1, 0, 100);
-      l.style.color =
-        heat > 1
-          ? `color-mix(in oklab, var(--color-accent) ${heat.toFixed(0)}%, currentColor)`
-          : "";
-    });
+    const axes = fill(metrics, springs, widthEm);
+    letters.forEach((l, i) => paintLetter(l, axes[i], springs[i].x));
     if (readout) {
       const widths = letters.map((l) =>
         `"${Math.round(parseFloat(l.style.fontStretch))}%"`.padStart(7),
@@ -153,6 +162,133 @@ export function elasticWord(root, { signal, still }) {
     "pointerleave",
     () => {
       focus = null;
+      wake();
+    },
+    { signal },
+  );
+}
+
+/* ----------------------------------------------------------- row of words */
+// Every word keeps the exact width it was set in, so its letters can trade
+// space under the pointer without moving a neighbour or rewrapping the line.
+export function elasticRow(root, { signal, still }) {
+  if (still) return;
+  const touch = !canHover();
+  const cache = new Map();
+  let count = 0;
+
+  const names = [...root.querySelectorAll("[data-elastic-name]")];
+  const widths = names.map((el) => {
+    const size = parseFloat(getComputedStyle(el).fontSize);
+    return el.getBoundingClientRect().width / size;
+  });
+  const words = names.map((el, w) => {
+    const text = el.textContent.trim();
+    const metrics = [...text].map((char) => {
+      if (!cache.has(char)) cache.set(char, measure(el, char));
+      return cache.get(char);
+    });
+    // screen readers keep the plain word; the split letters are for the eye
+    const plain = document.createElement("span");
+    plain.className = "sr-only";
+    plain.textContent = text;
+    const line = document.createElement("span");
+    line.setAttribute("aria-hidden", "true");
+    line.style.cssText = `display:flex;justify-content:space-between;white-space:pre;width:${widths[w]}em`;
+    const letters = [...text].map((char) => {
+      const letter = document.createElement("span");
+      letter.textContent = char;
+      line.append(letter);
+      return letter;
+    });
+    el.replaceChildren(plain, line);
+    const start = count;
+    count += letters.length;
+    const springs = letters.map(() => ({ x: 0, v: 0 }));
+    return { line, letters, metrics, springs, start, width: widths[w] };
+  });
+
+  let hover = null; // { word, at } while a pointer is on one of the words
+  let sweepStart = 0;
+  let visible = false;
+
+  const paint = ({ letters, metrics, springs, width }) => {
+    const axes = fill(metrics, springs, width);
+    letters.forEach((l, i) => paintLetter(l, axes[i], springs[i].x));
+  };
+
+  const wake = loop((dt, now) => {
+    const sweep = sweepStart ? (now - sweepStart) / 2400 : 1;
+    let at = null; // position along the whole row, in letters
+    if (sweep < 1) {
+      at = -3 + (count + 6) * sweep;
+    } else if (touch && visible) {
+      // no hover on touch: scrolling moves the emphasis along the row
+      const r = root.getBoundingClientRect();
+      const y = 1 - (r.top + r.height / 2) / window.innerHeight;
+      at = -3 + (count + 6) * clamp((y - 0.15) / 0.7, 0, 1);
+    }
+    let moving = sweep < 1;
+    words.forEach((word) => {
+      const own = hover?.word === word;
+      let changed = false;
+      word.springs.forEach((s, i) => {
+        const pos = own ? hover.at : at === null ? null : at - word.start;
+        const d = pos === null ? 9 : i + 0.5 - pos;
+        const push = 90 * Math.exp((-d * d) / (own ? 1.1 : 3));
+        // a stretched space would split the name in two
+        const space = word.letters[i].textContent === " ";
+        const target = space || push < 0.1 ? 0 : push;
+        if (springStep(s, target, dt)) changed = true;
+        else Object.assign(s, { x: target, v: 0 });
+      });
+      if (changed || word.live) paint(word);
+      word.live = changed;
+      if (changed) moving = true;
+    });
+    return moving;
+  }, signal);
+
+  words.forEach(paint);
+
+  const io = new IntersectionObserver(
+    ([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !sweepStart) sweepStart = performance.now();
+      wake();
+    },
+    { rootMargin: "0px 0px -15% 0px" },
+  );
+  io.observe(root);
+  signal.addEventListener("abort", () => io.disconnect());
+
+  if (touch) {
+    const onScroll = () => visible && wake();
+    window.addEventListener("scroll", onScroll, { signal, passive: true });
+    return;
+  }
+  root.addEventListener(
+    "pointermove",
+    (e) => {
+      const index = names.findIndex((el) =>
+        el.parentElement.contains(e.target),
+      );
+      const word = words[index];
+      if (word) {
+        const r = word.line.getBoundingClientRect();
+        const n = word.letters.length;
+        // the icon counts as the first letter
+        const at = clamp(((e.clientX - r.left) / r.width) * n, 0.5, n - 0.5);
+        hover = { word, at };
+      } else hover = null;
+      wake();
+    },
+    { signal },
+  );
+  root.addEventListener(
+    "pointerleave",
+    () => {
+      hover = null;
       wake();
     },
     { signal },

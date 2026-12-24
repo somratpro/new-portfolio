@@ -1,6 +1,6 @@
 // Portfolio interactions. Everything registers against one AbortController per
 // page view, so client-side navigation never leaves stale listeners behind.
-import { elasticStack, elasticWord } from "@/scripts/elastic";
+import { elasticRow, elasticStack, elasticWord } from "@/scripts/elastic";
 import { halftone } from "@/scripts/halftone";
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -280,7 +280,8 @@ function initMobileMenu({ signal }) {
 async function initElastic(options) {
   const words = document.querySelectorAll("[data-elastic-word]");
   const stacks = document.querySelectorAll("[data-elastic-stack]");
-  const first = words[0] ?? stacks[0];
+  const rows = document.querySelectorAll("[data-elastic-row]");
+  const first = words[0] ?? stacks[0] ?? rows[0];
   if (!first) return;
   // widths can only be measured once the variable font is in
   const { fontWeight, fontFamily } = getComputedStyle(first);
@@ -288,6 +289,7 @@ async function initElastic(options) {
   if (options.signal.aborted) return;
   words.forEach((el) => elasticWord(el, options));
   stacks.forEach((el) => elasticStack(el, options));
+  rows.forEach((el) => elasticRow(el, options));
 }
 
 /* -------------------------------------------------- boot */
