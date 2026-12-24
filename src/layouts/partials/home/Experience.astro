@@ -16,76 +16,47 @@ const jobs = experience.jobs.map((job: Job) => ({
   from: Number.parseInt(job.period, 10),
 }));
 
-// one column per calendar year, up to the year the site is built
-const first = Math.min(...jobs.map((j: { from: number }) => j.from));
-const now = new Date().getFullYear();
-const years = Array.from({ length: now - first + 1 }, (_, i) => first + i);
-const offset = (year: number) => `${((year - first) / years.length) * 100}%`;
+// Time served sets the width of each name: the longest role gets the widest
+// cut of the display face (125%), the newest the narrowest (60%).
+const starts = jobs.map((j: { from: number }) => j.from);
+const first = Math.min(...starts);
+const span = Math.max(...starts) - first || 1;
+const width = (from: number) => 125 - ((from - first) / span) * 65;
 ---
 
-<section id="experience" class="section">
-  <div class="wrap">
-    <h2 class="heading max-w-[16ch]">{experience.title}</h2>
-  </div>
+<section id="experience" class="section wrap">
+  <h2 class="heading max-w-[16ch]">{experience.title}</h2>
+  <p class="mt-6 max-w-[40ch] text-lg">{experience.note}</p>
 
-  {/* no right gutter: every role is ongoing, so every bar leaves the page */}
-  <div class="relative mt-12 pl-4 md:mt-16 md:pl-8">
-    <div class="relative">
-      <ol
-        class="flex font-secondary text-sm font-bold text-text-dark font-stretch-75% md:text-base"
-        aria-hidden="true"
+  <ol class="mt-12 border-b border-border md:mt-16">
+    {jobs.map((job: Job & { from: number }) => (
+      <li
+        data-reveal
+        class="group relative grid gap-x-12 gap-y-4 border-t border-border py-7 before:absolute before:inset-x-0 before:-top-px before:h-1 before:origin-left before:scale-x-0 before:bg-accent before:transition-transform before:duration-500 before:ease-out focus-within:before:scale-x-100 hover:before:scale-x-100 motion-reduce:before:transition-none md:py-9 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start"
       >
-        {years.map((year, i) => (
-          <li class:list={["flex-1 pb-3", i % 2 && "max-md:invisible"]}>
-            {year}
-          </li>
-        ))}
-      </ol>
-      <ol class="space-y-8 md:space-y-1.5">
-        {jobs.map((job: Job & { from: number }, i: number) => (
-          <li
-            data-reveal
-            class="group relative pt-6 md:pt-0"
-            style={`--from:${offset(job.from)};--ink:${100 - i * 8}%`}
+        <h3 class="@container leading-none">
+          <a
+            href={job.url}
+            target="_blank"
+            rel="noopener"
+            class="tenure inline-block text-[9cqw] leading-[0.9] tracking-normal whitespace-nowrap text-primary"
+            style={`--tenure:${width(job.from)}%`}
           >
-            <div class="bar absolute top-0 right-0 left-(--from) h-3 bg-[color-mix(in_oklab,var(--color-primary)_var(--ink),var(--color-body))] transition-colors duration-200 md:relative md:left-0 md:ml-(--from) md:h-auto md:group-hover:bg-accent">
-              <div class="@container max-md:hidden">
-                <div class="grid gap-x-10 gap-y-3 p-6 text-body transition-colors duration-200 group-hover:text-on-accent @3xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-                  <div>
-                    <h3 class="text-4xl leading-none text-current">
-                      <a href={job.url} target="_blank" rel="noopener">
-                        {job.company}
-                      </a>
-                    </h3>
-                    <p class="mt-2 leading-snug font-semibold">
-                      {job.role}, since {job.from}
-                    </p>
-                  </div>
-                  <p class="max-w-[60ch] text-base leading-normal">
-                    {job.description}
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="pr-4 md:hidden">
-              <h3 class="text-3xl leading-none">
-                <a href={job.url} target="_blank" rel="noopener">
-                  {job.company}
-                </a>
-              </h3>
-              <p class="mt-1.5 leading-snug font-semibold text-text-dark">
-                {job.role}, since {job.from}
-              </p>
-              <p class="mt-2">{job.description}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </div>
+            {job.company}
+          </a>
+        </h3>
+        <div>
+          <p class="leading-snug font-semibold text-text-dark">
+            {job.role}, since {job.from}
+          </p>
+          <p class="mt-2 max-w-[60ch]">{job.description}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
 
   {experience.button.enable && (
-    <div class="wrap mt-10">
+    <div class="mt-10">
       <Button
         label={experience.button.label}
         href={experience.button.link}

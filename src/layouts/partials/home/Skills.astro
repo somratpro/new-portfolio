@@ -1,17 +1,41 @@
 ---
+import DynamicIcon from "@/helpers/DynamicIcon";
+
+interface Group {
+  name: string;
+  items: { name: string; icon: string }[];
+}
+
 const { skills } = Astro.props;
 ---
 
 <section class="section wrap">
   <h2 class="heading">{skills.title}</h2>
-  <dl class="mt-12 grid gap-x-8 gap-y-12 md:mt-16 md:grid-cols-2">
-    {skills.groups.map((group: { name: string; items: string[] }) => (
-      <div>
-        <dt class="text-text-light">{group.name}</dt>
-        <dd class="mt-2 max-w-[22ch] font-secondary text-[clamp(1.6rem,3.4vw,3.25rem)] leading-[1.06] font-bold text-text-dark font-stretch-62%">
-          {group.items.join(", ")}
-        </dd>
+  <div class="mt-12 space-y-12 md:mt-16 lg:space-y-8">
+    {skills.groups.map((group: Group) => (
+      <div class="grid gap-x-8 gap-y-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,4fr)]">
+        <h3 class="text-2xl leading-tight lg:pt-5">{group.name}</h3>
+        <ul class="grid grid-cols-2 gap-1.5 md:grid-cols-3 xl:grid-cols-4">
+          {group.items.map(({ name, icon }) => (
+            <li class="flex items-center gap-3 bg-light p-3 leading-tight font-semibold text-text-dark transition-colors duration-200 hover:bg-accent hover:text-on-accent md:gap-4 md:p-5 md:text-lg">
+              {icon.startsWith("/") ? (
+                <span
+                  class="size-6 shrink-0 bg-current md:size-7"
+                  style={`mask:url(${icon}) center/contain no-repeat;-webkit-mask:url(${icon}) center/contain no-repeat`}
+                  aria-hidden="true"
+                />
+              ) : (
+                <DynamicIcon
+                  icon={icon}
+                  className="size-6 shrink-0 md:size-7"
+                  aria-hidden="true"
+                />
+              )}
+              {name}
+            </li>
+          ))}
+        </ul>
       </div>
     ))}
-  </dl>
+  </div>
 </section>

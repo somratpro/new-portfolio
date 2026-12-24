@@ -6,7 +6,7 @@ import { markdownify } from "@/lib/utils/textConverter";
 const { hero } = Astro.props;
 ---
 
-<section class="wrap flex min-h-[min(calc(100svh-4rem),68rem)] flex-col justify-between gap-12 pt-8 pb-4 md:pt-14 md:pb-8">
+<section class="wrap flex flex-col justify-between gap-16 pt-8 landscape:min-h-[min(calc(100svh-4rem),68rem)] pb-4 md:pt-14 md:pb-8">
   <div>
     <h1 class="sr-only">
       {hero.first_name} {hero.last_name}

@@ -32,6 +32,7 @@ const homepageCollection = defineCollection({
     }),
     experience: z.object({
       title: z.string(),
+      note: z.string(),
       button: buttonSchema,
       jobs: z.array(
         z.object({
@@ -49,7 +50,8 @@ const homepageCollection = defineCollection({
       groups: z.array(
         z.object({
           name: z.string(),
-          items: z.array(z.string()),
+          // icon: a react-icons name (Fa*, Si*) or the path of a one-colour SVG
+          items: z.array(z.object({ name: z.string(), icon: z.string() })),
         }),
       ),
     }),
